@@ -81,31 +81,15 @@
         </div>
       </div>
     </section>
-
+<!--
     <section class="section section--alt" id="logos">
       <div class="container">
-        <h2>Логотипы и фирменный стиль</h2>
-        <p class="section__sub">Примеры логотипов, которые можно встроить в ваш сайт.</p>
-        <div class="grid grid--3">
-          <article class="card logo-card">
-            <div class="logo-card__img"><img src="img/logo-check.png" alt="Логотип с галочкой"></div>
-            <h3>Минимализм</h3>
-            <p>Тонкая линия и галочка: чисто, строго и надёжно.</p>
-          </article>
-          <article class="card logo-card">
-            <div class="logo-card__img"><img src="img/logo-book.png" alt="Логотип с закладкой"></div>
-            <h3>Яркий знак</h3>
-            <p>Объёмная иконка с закладкой, хорошо запоминается.</p>
-          </article>
-          <article class="card logo-card">
-            <div class="logo-card__img logo-card__img--wide"><img src="img/logo-galo.jpg" alt="Логотип Galo Nails beauty &amp; health studio"></div>
-            <h3>Galo Nails</h3>
-            <p>Логотип студии красоты в зелёных тонах.</p>
-          </article>
-        </div>
+        <article class="">
+
+        </article>
       </div>
     </section>
-
+  -->
     <section class="section" id="prices">
       <div class="container">
         <h2>Цены</h2>
@@ -113,7 +97,7 @@
         <div class="grid grid--3">
           <article class="plan">
             <h3>Старт</h3>
-            <p class="plan__price">от 30 000 ₸</p>
+            <p class="plan__price">от 5000 ₸</p>
             <ul>
               <li>Лендинг на одну страницу</li>
               <li>Адаптивный дизайн</li>
@@ -125,7 +109,7 @@
           <article class="plan plan--featured">
             <span class="plan__tag">Популярный</span>
             <h3>Бизнес</h3>
-            <p class="plan__price">от 70 000 ₸</p>
+            <p class="plan__price">от 40 000 ₸</p>
             <ul>
               <li>Сайт до 5 страниц</li>
               <li>Уникальный дизайн</li>
@@ -136,13 +120,12 @@
             <a class="btn btn--block" href="https://t.me/lanscode" target="_blank" rel="noopener">Заказать</a>
           </article>
           <article class="plan">
-            <h3>Магазин</h3>
-            <p class="plan__price">от 150 000 ₸</p>
+            <h3>Игра в роблокс студии</h3>
+            <p class="plan__price">от 10000 ₸</p>
             <ul>
-              <li>Каталог и корзина</li>
-              <li>Оформление заказа</li>
-              <li>Админ-панель</li>
-              <li>Срок: от 14 дней</li>
+              <li>Скрипты на языке Lua</li>
+              <li>Стараемся как можно быстрей выполнить работу</li>
+              <li>Будем честны и не удалим игру как другие злоумышленные студии</li>
             </ul>
             <a class="btn btn--block" href="https://t.me/lanscode" target="_blank" rel="noopener">Заказать</a>
           </article>
@@ -214,7 +197,7 @@
       <input placeholder="Напишите ваш номер телефона!" class="number" id="number" required>
       <input class="name" id="name" required placeholder="Напишите сюда как с вами можно обращаться?">
       <select class="select" id="messenger">
-        <option>
+        <option id="bad">
             Где вам удобно обращаться? (пожалуйста укажите из этих вариантов)
         </option>
         <option>
@@ -242,41 +225,6 @@
       <a href="https://t.me/lanscode" target="_blank" rel="noopener">Telegram: @lanscode</a>
     </div>
   </footer>
-    <script>
-    document.getElementById('send-zakaz').addEventListener('click', function() {
-        const nameValue = document.getElementById('name').value;
-        const phoneValue = document.getElementById('number').value;
-        const messengerValue = document.getElementById('messenger').value;
-        const tgToken = "8993659223:AAGUDfeB7H4IALnElm3fSClmgqHgcMHfH5g";
-        const tgChatId = "-5212458340";
-        
-        const tgMessage = `*Новый заказ в Lanc Studio!*\n` +
-                          `*Клиент:* ${nameValue}\n` +
-                          `*Где его найти?:* ${messengerValue}\n` +
-                          `*Телефон:* ${phoneValue}\n` +
-                          `*Дата:* ${new Date().toLocaleDateString()}`;
-
-        alert("Спасибо большое за заказ в нашу студию! Скоро начнется переписка с програмистом. Просим подождать когда по вашему номеру телефону с вами свяжутся порграмисты. *убедитесь что номер указан верно*");
-
-        const telegramUrl = `https://api.telegram.org/bot${tgToken}/sendMessage?chat_id=${tgChatId}&text=${encodeURIComponent(tgMessage)}&parse_mode=Markdown`;
-        
-       fetch(telegramUrl)
-  .then(response => response.json())
-  .then(data => {
-    if (data.ok) {
-    } else {
-      alert('Произошла ошибка при отправке в Telegram');
-    }
-  })
-  .catch(error => {
-    console.error('Ошибка сети:', error);
-  })
-        
-        document.getElementById('clientName').value = "";
-        document.getElementById('phone_number').value = "";
-        document.getElementById('commentsite').value = "";
-    });
-    </script>
-
+    <script src="script.js"></script>
 </body>
 </html>
